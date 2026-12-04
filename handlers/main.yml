@@ -15,3 +15,21 @@
   ansible.builtin.reboot:
   when:
     - grub_reboot | bool
+
+# Example, not used by the role: some systems mount /boot read-only, which makes the update fail. Remounting /boot
+# read-write before the update and read-only after it can be done like this (requires the ansible.posix collection).
+# This is not tested, because the containers that the role is tested in have no separate /boot.
+#
+# - name: Remount /boot read-write
+#   ansible.posix.mount:
+#     path: /boot
+#     state: remounted
+#     opts: rw
+#   listen: Update grub
+#
+# - name: Remount /boot read-only
+#   ansible.posix.mount:
+#     path: /boot
+#     state: remounted
+#     opts: ro
+#   listen: Update grub
