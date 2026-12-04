@@ -1,0 +1,51 @@
+---
+# Run the role again with a read-only /boot, to test that the "Update grub"
+# handlers remount /boot read-write and restore read-only afterwards.
+- name: Side effect
+  hosts: all
+  become: true
+  gather_facts: true
+  # Leave out the mount facts, so the "Gather mount facts" handler is tested too.
+  gather_subset:
+    - "!all"
+
+  tasks:
+    # A tmpfs gets its own superblock, so remounting it does not touch the
+    # filesystem of the container host. The source has to start with "/",
+    # otherwise Ansible leaves the mount out of ansible_facts.mounts.
+    - name: Mount a read-only /boot
+      ansible.posix.mount:
+        src: /molecule-boot
+        path: /boot
+        fstype: tmpfs
+        opts: ro,mode=0755,size=16m
+        state: ephemeral
+
+    - name: Remove GRUB_TIMEOUT to trigger the "Update grub" handlers
+      ansible.builtin.lineinfile:
+        path: /etc/default/grub
+        regexp: "^GRUB_TIMEOUT="
+        state: absent
+
+    - name: Include role
+      ansible.builtin.include_role:
+        name: robertdebock.grub
+
+    - name: Check that /boot was remounted read-write
+      ansible.builtin.assert:
+        that:
+          - grub_boot_remount_rw is changed
+        fail_msg: The "Remount /boot read-write" handler did not run.
+
+    - name: Gather mount facts
+      ansible.builtin.setup:
+        gather_subset:
+          - "!all"
+          - "!min"
+          - mounts
+
+    - name: Check that /boot is read-only again
+      ansible.builtin.assert:
+        that:
+          - "'ro' in (ansible_facts.mounts | selectattr('mount', 'equalto', '/boot') | first).options | split(',')"
+        fail_msg: /boot was not remounted read-only.

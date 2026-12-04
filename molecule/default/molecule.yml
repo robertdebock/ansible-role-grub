@@ -24,5 +24,7 @@ platforms:
     pre_build_image: true
 provisioner:
   name: ansible
+  playbooks:
+    side_effect: side_effect.yml
 verifier:
   name: ansible
