@@ -12,3 +12,15 @@
     - name: Check that selected option is in
       ansible.builtin.command:
         cmd: grep 'cgroup_enable=memory' /etc/default/grub
+
+    - name: Read the grub user template
+      ansible.builtin.slurp:
+        src: /etc/grub.d/01_users
+      register: grub_verify_users
+
+    - name: Test that the superuser and password hash are configured
+      ansible.builtin.assert:
+        that:
+          - "'set superusers=\"root\"' in grub_verify_users.content | b64decode"
+          - "'password_pbkdf2 root grub.pbkdf2.sha512' in grub_verify_users.content | b64decode"
+        quiet: true

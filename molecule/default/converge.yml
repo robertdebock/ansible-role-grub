@@ -11,3 +11,4 @@
           value: memory
         - option: systemd.unified_cgroup_hierarchy
           value: 0
+      grub_set_password: true
