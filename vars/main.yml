@@ -8,8 +8,11 @@ _grub_packages:
     - grub
   Debian:
     - grub2
+  # Ubuntu 26.04 dropped the grub2 package (only per-architecture packages and grub2-common remain).
+  Ubuntu-26:
+    - grub2-common
 
-grub_packages: "{{ _grub_packages[ansible_facts['os_family']] | default(_grub_packages['default']) }}"
+grub_packages: "{{ _grub_packages[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_grub_packages[ansible_facts['os_family']] | default(_grub_packages['default'])) }}"
 
 _grub_update_grub_command:
   default: grub2-mkconfig -o /boot/grub2/grub.cfg

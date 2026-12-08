@@ -23,6 +23,7 @@ galaxy_info:
     - name: Ubuntu
       versions:
         - all
+        - resolute
 
   galaxy_tags:
     - grub

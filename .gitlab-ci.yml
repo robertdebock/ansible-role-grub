@@ -36,6 +36,8 @@ molecule:
         tag: "latest"
       - image: "ubuntu"
         tag: "jammy"
+      - image: "ubuntu"
+        tag: "resolute"
 
 galaxy:
   image: python:3.13
