@@ -24,6 +24,9 @@ galaxy_info:
       versions:
         - all
         - resolute
+    - name: opensuse
+      versions:
+        - all
 
   galaxy_tags:
     - grub

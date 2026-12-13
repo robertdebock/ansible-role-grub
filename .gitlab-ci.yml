@@ -35,11 +35,17 @@ molecule:
       - image: "fedora"
         tag: "latest"
       - image: "ubuntu"
+        tag: "26.04"
+      - image: "ubuntu"
         tag: "24.04"
       - image: "ubuntu"
         tag: "22.04"
       - image: "ubuntu"
         tag: "26.04"
+      - image: "opensuse"
+        tag: "latest"
+      - image: "opensuse"
+        tag: "16.1"
 
 galaxy:
   image: python:3.13
