@@ -6,6 +6,8 @@ _grub_packages:
     - grub2-efi
   Alpine:
     - grub
+  Archlinux:
+    - grub
   Debian:
     - grub2
   # Ubuntu 26.04 dropped the grub2 package (only per-architecture packages and grub2-common remain).
@@ -17,6 +19,7 @@ grub_packages: "{{ _grub_packages[ansible_facts['distribution'] ~ '-' ~ ansible_
 _grub_update_grub_command:
   default: grub2-mkconfig -o /boot/grub2/grub.cfg
   Alpine: grub-mkconfig -o /boot/grub/grub.cfg
+  Archlinux: grub-mkconfig -o /boot/grub/grub.cfg
   Debian: update-grub
 
 grub_update_grub_command: "{{ _grub_update_grub_command[ansible_facts['os_family']] | default(_grub_update_grub_command['default']) }}"
